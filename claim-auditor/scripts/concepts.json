@@ -1,0 +1,103 @@
+{
+  "_comment": "Metric name -> XBRL tags in priority order. {ccy} is replaced by the claim's currency. 'additive': false means quarterly values cannot be derived by subtraction (per-share, averages).",
+
+  "revenue": {
+    "kind": "duration", "unit": "{ccy}",
+    "tags": ["us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax", "us-gaap:Revenues",
+             "us-gaap:SalesRevenueNet", "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+             "us-gaap:SalesRevenueGoodsNet", "ifrs-full:Revenue"]
+  },
+  "cost_of_revenue": {
+    "kind": "duration", "unit": "{ccy}",
+    "tags": ["us-gaap:CostOfRevenue", "us-gaap:CostOfGoodsAndServicesSold", "us-gaap:CostOfGoodsSold",
+             "ifrs-full:CostOfSales"]
+  },
+  "gross_profit": {
+    "kind": "duration", "unit": "{ccy}",
+    "tags": ["us-gaap:GrossProfit", "ifrs-full:GrossProfit"],
+    "fallback": {"op": "sub", "args": ["revenue", "cost_of_revenue"]}
+  },
+  "operating_income": {
+    "kind": "duration", "unit": "{ccy}",
+    "tags": ["us-gaap:OperatingIncomeLoss", "ifrs-full:ProfitLossFromOperatingActivities"]
+  },
+  "net_income": {
+    "kind": "duration", "unit": "{ccy}",
+    "tags": ["us-gaap:NetIncomeLoss", "us-gaap:ProfitLoss",
+             "ifrs-full:ProfitLossAttributableToOwnersOfParent", "ifrs-full:ProfitLoss"]
+  },
+  "eps_basic": {
+    "kind": "duration", "unit": "{ccy}/shares", "additive": false,
+    "tags": ["us-gaap:EarningsPerShareBasic", "us-gaap:EarningsPerShareBasicAndDiluted",
+             "ifrs-full:BasicEarningsLossPerShare"]
+  },
+  "eps_diluted": {
+    "kind": "duration", "unit": "{ccy}/shares", "additive": false,
+    "tags": ["us-gaap:EarningsPerShareDiluted", "us-gaap:EarningsPerShareBasicAndDiluted",
+             "ifrs-full:DilutedEarningsLossPerShare"]
+  },
+  "diluted_shares": {
+    "kind": "duration", "unit": "shares", "additive": false,
+    "tags": ["us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding"]
+  },
+  "r_and_d": {
+    "kind": "duration", "unit": "{ccy}",
+    "tags": ["us-gaap:ResearchAndDevelopmentExpense",
+             "us-gaap:ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost"]
+  },
+  "sga": {
+    "kind": "duration", "unit": "{ccy}",
+    "tags": ["us-gaap:SellingGeneralAndAdministrativeExpense"]
+  },
+  "operating_cash_flow": {
+    "kind": "duration", "unit": "{ccy}",
+    "tags": ["us-gaap:NetCashProvidedByUsedInOperatingActivities",
+             "us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+             "ifrs-full:CashFlowsFromUsedInOperatingActivities"]
+  },
+  "capex": {
+    "kind": "duration", "unit": "{ccy}",
+    "tags": ["us-gaap:PaymentsToAcquirePropertyPlantAndEquipment", "us-gaap:PaymentsToAcquireProductiveAssets",
+             "ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"]
+  },
+  "free_cash_flow": {
+    "kind": "duration", "unit": "{ccy}", "tags": [],
+    "fallback": {"op": "sub", "args": ["operating_cash_flow", "capex"]}
+  },
+  "share_repurchases": {
+    "kind": "duration", "unit": "{ccy}",
+    "tags": ["us-gaap:PaymentsForRepurchaseOfCommonStock"]
+  },
+  "dividends_per_share": {
+    "kind": "duration", "unit": "{ccy}/shares",
+    "tags": ["us-gaap:CommonStockDividendsPerShareDeclared", "us-gaap:CommonStockDividendsPerShareCashPaid"]
+  },
+  "total_assets": {
+    "kind": "instant", "unit": "{ccy}",
+    "tags": ["us-gaap:Assets", "ifrs-full:Assets"]
+  },
+  "total_liabilities": {
+    "kind": "instant", "unit": "{ccy}",
+    "tags": ["us-gaap:Liabilities", "ifrs-full:Liabilities"]
+  },
+  "stockholders_equity": {
+    "kind": "instant", "unit": "{ccy}",
+    "tags": ["us-gaap:StockholdersEquity",
+             "us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+             "ifrs-full:EquityAttributableToOwnersOfParent", "ifrs-full:Equity"]
+  },
+  "cash": {
+    "kind": "instant", "unit": "{ccy}",
+    "tags": ["us-gaap:CashAndCashEquivalentsAtCarryingValue",
+             "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+             "ifrs-full:CashAndCashEquivalents"]
+  },
+  "long_term_debt": {
+    "kind": "instant", "unit": "{ccy}",
+    "tags": ["us-gaap:LongTermDebtNoncurrent", "us-gaap:LongTermDebtAndCapitalLeaseObligations"]
+  },
+  "inventory": {
+    "kind": "instant", "unit": "{ccy}",
+    "tags": ["us-gaap:InventoryNet", "ifrs-full:Inventories"]
+  }
+}

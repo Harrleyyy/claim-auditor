@@ -1,0 +1,20 @@
+{
+  "report": "Example: NVIDIA fiscal 2024 summary",
+  "claims": [
+    {"id": "c1", "quote": "Revenue reached $60.9 billion in fiscal 2024", "ticker": "NVDA",
+     "metric": "revenue", "fiscal_year": 2024, "fiscal_period": "FY", "value": 60.9, "scale": "billion"},
+    {"id": "c2", "quote": "up 126% year over year", "ticker": "NVDA",
+     "metric": "revenue", "type": "growth", "fiscal_year": 2024, "fiscal_period": "FY", "value": 126},
+    {"id": "c3", "quote": "Gross margin was 72.7%", "ticker": "NVDA",
+     "metric": "gross_profit", "type": "margin", "fiscal_year": 2024, "fiscal_period": "FY", "value": 72.7},
+    {"id": "c4", "quote": "Diluted EPS of $11.93", "ticker": "NVDA",
+     "metric": "eps_diluted", "fiscal_year": 2024, "fiscal_period": "FY", "value": 11.93},
+    {"id": "c5", "quote": "Free cash flow of $27.0 billion", "ticker": "NVDA",
+     "metric": "free_cash_flow", "fiscal_year": 2024, "fiscal_period": "FY", "value": 27.0, "scale": "billion"},
+    {"id": "c6", "quote": "Q4 revenue of $22.1 billion", "ticker": "NVDA",
+     "metric": "revenue", "fiscal_year": 2024, "fiscal_period": "Q4", "value": 22.1, "scale": "billion"},
+    {"id": "c7", "quote": "Non-GAAP EPS of $12.96", "ticker": "NVDA",
+     "metric": "eps_diluted", "fiscal_year": 2024, "fiscal_period": "FY", "value": 12.96,
+     "unverifiable_reason": "non-GAAP figure"}
+  ]
+}
